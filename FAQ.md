@@ -16,7 +16,7 @@ public:
     return "my_character_set";
   }
   static code_point_type get_substitution_code_point() noexcept {
-    return 0xfeff; // The code point value to substitute when errors occur.
+    return 0xfffd; // The code point value to substitute when errors occur.
   }
 };
 
