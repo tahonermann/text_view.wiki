@@ -8,7 +8,7 @@
 
 <a name="basic-decoding"></a>
 ## Basic decoding
-text_view iterators produce characters (a class object with an associated character set and code point value) as their element type.  In the following example, note that `\u00F8 (LATIN SMALL LETTER O WITH STROKE)` is encoded as UTF-8 using two code units (`\xC3\xB8`), but iterator based enumeration sees just the single code point.
+Text_view iterators produce characters (a class object with an associated character set and code point value) as their element type.  In the following example, note that `\u00F8 (LATIN SMALL LETTER O WITH STROKE)` is encoded as UTF-8 using two code units (`\xC3\xB8`), but iterator based enumeration sees just the single code point.
 
 ```c++
 using CT = utf8_encoding::character_type;
