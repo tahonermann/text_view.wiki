@@ -5,6 +5,7 @@
 
 ***
 
+<a name="basic-encoding"></a>
 ## Basic encoding
 Text_view output iterators allow encoding a code unit sequence by writing characters (a class object with an associated character set and code point value) via an iterator.  For example:
 
@@ -19,6 +20,7 @@ assert(s[1] == '\xB8');
 
 ***
 
+<a name="error-handling-exceptions"></a>
 ## Error handling with exceptions
 By default, exceptions are thrown when errors occur during encoding operations.
 
@@ -31,6 +33,7 @@ auto it = make_otext_iterator<utf8_encoding>(std::back_insert_iterator<std::stri
 
 ***
 
+<a name="error-handling-substitution"></a>
 ## Error handling with substitutions
 Text_view's error policies allow creating output iterators that substitute a character set specific substitution character when errors are encountered during an encoding operation.  For example:
 
