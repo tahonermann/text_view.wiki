@@ -1,5 +1,5 @@
-# Custom encoding example
-Adding support for your own custom encoding is fairly straight forward.  To do so, you'll need to define an encoding class that performs encoding and decoding operations appropriate for your encoding.  You may also need to define a character set class if none of the provided character sets are appropriate for your encoding.  For stateful encodings, you'll also need to define your own encoding state and encoding state transition classes.  The following code outlines an example.
+# Custom character encoding example
+Adding support for your own custom character encoding is fairly straight forward.  To do so, you'll need to define an encoding class that performs encoding and decoding operations appropriate for your encoding.  You may also need to define a character set class if none of the provided character sets are appropriate for your encoding.  For stateful encodings, you'll also need to define your own encoding state and encoding state transition classes.  The following code outlines an example.
 
 ```c++
 class my_character_set {
