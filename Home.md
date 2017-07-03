@@ -4,4 +4,4 @@ Text_view is a C++ concepts and range based character encoding and code point en
 
 * [Text decoding examples](Decoding-examples)
 * [Text encoding examples](Encoding-examples)
-* [FAQ](FAQ)
+* [Custom encoding example](Custom-encoding-example)
