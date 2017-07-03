@@ -1,12 +1,5 @@
-# FAQ
-- [Can I define my own encodings?](#custom_encodings)
-
-***
-
-<a name="custom_encodings"></a>
-## Can I define my own encodings?
-
-Yes.  To do so, you'll need to define character set and encoding classes appropriate for your encoding.  For example:
+# Custom encoding example
+Adding support for your own custom encoding is fairly straight forward.  To do so, you'll need to define an encoding class that performs encoding and decoding operations appropriate for your encoding.  You may also need to define a character set class if none of the provided character sets are appropriate for your encoding.  For stateful encodings, you'll also need to define your own encoding state and encoding state transition classes.  The following code outlines an example.
 
 ```c++
 class my_character_set {
@@ -20,8 +13,12 @@ public:
   }
 };
 
-struct my_encoding_state {};
-struct my_encoding_state_transition {};
+struct my_encoding_state {             // For stateful encodings, otherwise use trivial_encoding_state.
+  ...
+};
+struct my_encoding_state_transition {  // For stateful encodings, otherwuse use trivial_encoding_state_transition.
+  ...
+};
 
 class my_encoding {
 public:
@@ -135,4 +132,15 @@ public:
 };
 ```
 
-***
+With the above in place, text views and output text iterators can be constructed just as for any provided encoding:
+
+```c++
+// To construct a text_view:
+unsigned char s[] = { ... };
+auto tv = std::experimental::text::make_text_view<my_encoding>(s);
+
+// To construct an otext_iterator:
+std::vector<unsigned char> v;
+auto oti = std::experimental::text::make_otext_iterator<my_encoding>(
+             std::back_insert_iterator<decltype(v)>{v});
+```
